@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: typed-argument-parser
-  version: "1.12.0"
+  version: "1.13.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,10 +10,10 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
-  sha256: cf5f7cafac869fb9627c4c90394e321c895d58872d865ad2c62e65668d259fa0
+  sha256: c7d85cbdcda7afe0b6ae38270a488679f2a1eb83c9578a093b98b8d7f523e168
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
@@ -23,11 +23,8 @@ requirements:
     - pip
     - setuptools
   run:
-    - packaging
     - python >=${{ python_min }}
-    - typing_inspect >=0.7.1
     - docstring_parser >=0.15
-
 tests:
   - python:
       imports:
